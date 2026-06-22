@@ -1,0 +1,432 @@
+{
+  "Ракета пройшла через Житомир у напрямку Бердичева.": [
+    {
+      "timestamp": "2026-06-21T22:32:17.316942+00:00",
+      "source": "check",
+      "username": null,
+      "link": null,
+      "regions": [
+        "Житомирська область"
+      ],
+      "locations": [
+        {
+          "name": "Бердичів",
+          "region": "Житомирська область",
+          "lat": 49.8993,
+          "lon": 28.6024,
+          "alias": "бердичева",
+          "kind": "location"
+        },
+        {
+          "name": "Житомир",
+          "region": "Житомирська область",
+          "lat": 50.2547,
+          "lon": 28.6587,
+          "alias": "житомир",
+          "kind": "location"
+        }
+      ],
+      "direction": {
+        "from_region": "Житомирська область",
+        "from_location": {
+          "name": "Житомир",
+          "region": "Житомирська область",
+          "lat": 50.2547,
+          "lon": 28.6587
+        },
+        "to_region": "Житомирська область",
+        "to_location": {
+          "name": "Бердичів",
+          "region": "Житомирська область",
+          "lat": 49.8993,
+          "lon": 28.6024
+        },
+        "label": "Житомир → Бердичів",
+        "explicit_target": true,
+        "direction_update": true,
+        "missile_direction_update": true,
+        "count": 1,
+        "track_family": "missile",
+        "segment_distance_km": 39.7,
+        "eta_source": "Житомир",
+        "nearest_mig31_launch_boundary": {
+          "name": "Липецький пусковий район",
+          "region": "Липецька область, РФ",
+          "lat": 52.55,
+          "lon": 39.55
+        },
+        "eta_from_mig31_launch_boundary_minutes": 31,
+        "eta_minutes": 1,
+        "eta_label": "1 хв",
+        "duration_ms": 60000,
+        "speed_kmh": 1600.0,
+        "distance_km": 39.7,
+        "missile_eta": true
+      },
+      "category": "Невизначені / швидкісні цілі",
+      "keywords": [
+        "швидкісна/невизначена ціль"
+      ],
+      "level": "danger",
+      "action": "event_only",
+      "state_kind": "event",
+      "text": "Ракета пройшла через Житомир у напрямку Бердичева."
+    }
+  ],
+  "Ракета пройшла через Львів у напрямку Тернополя.": [
+    {
+      "timestamp": "2026-06-21T22:32:18.214693+00:00",
+      "source": "check",
+      "username": null,
+      "link": null,
+      "regions": [
+        "Львівська область",
+        "Тернопільська область"
+      ],
+      "locations": [
+        {
+          "name": "Тернопіль",
+          "region": "Тернопільська область",
+          "lat": 49.5535,
+          "lon": 25.5948,
+          "alias": "тернополя",
+          "kind": "location"
+        },
+        {
+          "name": "Львів",
+          "region": "Львівська область",
+          "lat": 49.8397,
+          "lon": 24.0297,
+          "alias": "львів",
+          "kind": "location"
+        }
+      ],
+      "direction": {
+        "from_region": "Львівська область",
+        "from_location": {
+          "name": "Львів",
+          "region": "Львівська область",
+          "lat": 49.8397,
+          "lon": 24.0297
+        },
+        "to_region": "Тернопільська область",
+        "to_location": {
+          "name": "Тернопіль",
+          "region": "Тернопільська область",
+          "lat": 49.5535,
+          "lon": 25.5948
+        },
+        "label": "Львів → Тернопіль",
+        "explicit_target": true,
+        "direction_update": true,
+        "missile_direction_update": true,
+        "count": 1,
+        "track_family": "missile",
+        "segment_distance_km": 117.0,
+        "eta_source": "Львів",
+        "nearest_mig31_launch_boundary": {
+          "name": "Липецький пусковий район",
+          "region": "Липецька область, РФ",
+          "lat": 52.55,
+          "lon": 39.55
+        },
+        "eta_from_mig31_launch_boundary_minutes": 39,
+        "eta_minutes": 4,
+        "eta_label": "4 хв",
+        "duration_ms": 240000,
+        "speed_kmh": 1600.0,
+        "distance_km": 117.0,
+        "missile_eta": true
+      },
+      "category": "Невизначені / швидкісні цілі",
+      "keywords": [
+        "швидкісна/невизначена ціль"
+      ],
+      "level": "danger",
+      "action": "event_only",
+      "state_kind": "event",
+      "text": "Ракета пройшла через Львів у напрямку Тернополя."
+    }
+  ],
+  "Ракета пройшла через Рівне у напрямку Луцька.": [
+    {
+      "timestamp": "2026-06-21T22:32:19.155989+00:00",
+      "source": "check",
+      "username": null,
+      "link": null,
+      "regions": [
+        "Волинська область",
+        "Рівненська область"
+      ],
+      "locations": [
+        {
+          "name": "Луцьк",
+          "region": "Волинська область",
+          "lat": 50.7472,
+          "lon": 25.3254,
+          "alias": "луцька",
+          "kind": "location"
+        },
+        {
+          "name": "Рівне",
+          "region": "Рівненська область",
+          "lat": 50.6199,
+          "lon": 26.2516,
+          "alias": "рівне",
+          "kind": "location"
+        }
+      ],
+      "direction": {
+        "from_region": "Рівненська область",
+        "from_location": {
+          "name": "Рівне",
+          "region": "Рівненська область",
+          "lat": 50.6199,
+          "lon": 26.2516
+        },
+        "to_region": "Волинська область",
+        "to_location": {
+          "name": "Луцьк",
+          "region": "Волинська область",
+          "lat": 50.7472,
+          "lon": 25.3254
+        },
+        "label": "Рівне → Луцьк",
+        "explicit_target": true,
+        "direction_update": true,
+        "missile_direction_update": true,
+        "count": 1,
+        "track_family": "missile",
+        "segment_distance_km": 66.8,
+        "eta_source": "Рівне",
+        "nearest_mig31_launch_boundary": {
+          "name": "Липецький пусковий район",
+          "region": "Липецька область, РФ",
+          "lat": 52.55,
+          "lon": 39.55
+        },
+        "eta_from_mig31_launch_boundary_minutes": 37,
+        "eta_minutes": 3,
+        "eta_label": "3 хв",
+        "duration_ms": 180000,
+        "speed_kmh": 1600.0,
+        "distance_km": 66.8,
+        "missile_eta": true
+      },
+      "category": "Невизначені / швидкісні цілі",
+      "keywords": [
+        "швидкісна/невизначена ціль"
+      ],
+      "level": "danger",
+      "action": "event_only",
+      "state_kind": "event",
+      "text": "Ракета пройшла через Рівне у напрямку Луцька."
+    }
+  ],
+  "Ракета пройшла через Черкаси у напрямку Умані.": [
+    {
+      "timestamp": "2026-06-21T22:32:20.164974+00:00",
+      "source": "check",
+      "username": null,
+      "link": null,
+      "regions": [
+        "Черкаська область"
+      ],
+      "locations": [
+        {
+          "name": "Черкаси",
+          "region": "Черкаська область",
+          "lat": 49.4444,
+          "lon": 32.0598,
+          "alias": "черкаси",
+          "kind": "location"
+        },
+        {
+          "name": "Умань",
+          "region": "Черкаська область",
+          "lat": 48.7484,
+          "lon": 30.2218,
+          "alias": "умані",
+          "kind": "location"
+        }
+      ],
+      "direction": {
+        "from_region": "Черкаська область",
+        "from_location": {
+          "name": "Черкаси",
+          "region": "Черкаська область",
+          "lat": 49.4444,
+          "lon": 32.0598
+        },
+        "to_region": "Черкаська область",
+        "to_location": {
+          "name": "Умань",
+          "region": "Черкаська область",
+          "lat": 48.7484,
+          "lon": 30.2218
+        },
+        "label": "Черкаси → Умань",
+        "explicit_target": true,
+        "direction_update": true,
+        "missile_direction_update": true,
+        "count": 1,
+        "track_family": "missile",
+        "segment_distance_km": 154.6,
+        "eta_source": "Черкаси",
+        "nearest_mig31_launch_boundary": {
+          "name": "Липецький пусковий район",
+          "region": "Липецька область, РФ",
+          "lat": 52.55,
+          "lon": 39.55
+        },
+        "eta_from_mig31_launch_boundary_minutes": 29,
+        "eta_minutes": 6,
+        "eta_label": "6 хв",
+        "duration_ms": 360000,
+        "speed_kmh": 1600.0,
+        "distance_km": 154.6,
+        "missile_eta": true
+      },
+      "category": "Невизначені / швидкісні цілі",
+      "keywords": [
+        "швидкісна/невизначена ціль"
+      ],
+      "level": "danger",
+      "action": "event_only",
+      "state_kind": "event",
+      "text": "Ракета пройшла через Черкаси у напрямку Умані."
+    }
+  ],
+  "Ракета пройшла через Кропивницький у напрямку Олександрії.": [
+    {
+      "timestamp": "2026-06-21T22:32:21.068413+00:00",
+      "source": "check",
+      "username": null,
+      "link": null,
+      "regions": [
+        "Кіровоградська область"
+      ],
+      "locations": [
+        {
+          "name": "Кропивницький район",
+          "region": "Кіровоградська область",
+          "lat": 48.5079,
+          "lon": 32.2623,
+          "alias": "кропивницький",
+          "kind": "district"
+        },
+        {
+          "name": "Олександрія",
+          "region": "Кіровоградська область",
+          "lat": 48.6696,
+          "lon": 33.1159,
+          "alias": "олександрії",
+          "kind": "location"
+        }
+      ],
+      "direction": {
+        "from_region": "Кіровоградська область",
+        "from_location": {
+          "name": "Кропивницький район",
+          "region": "Кіровоградська область",
+          "lat": 48.5079,
+          "lon": 32.2623
+        },
+        "to_region": "Кіровоградська область",
+        "to_location": {
+          "name": "Олександрія",
+          "region": "Кіровоградська область",
+          "lat": 48.6696,
+          "lon": 33.1159
+        },
+        "label": "Кропивницький район → Олександрія",
+        "explicit_target": true,
+        "direction_update": true,
+        "missile_direction_update": true,
+        "count": 1,
+        "track_family": "missile",
+        "segment_distance_km": 65.3,
+        "eta_source": "Кропивницький район",
+        "nearest_mig31_launch_boundary": {
+          "name": "Липецький пусковий район",
+          "region": "Липецька область, РФ",
+          "lat": 52.55,
+          "lon": 39.55
+        },
+        "eta_from_mig31_launch_boundary_minutes": 23,
+        "eta_minutes": 2,
+        "eta_label": "2 хв",
+        "duration_ms": 120000,
+        "speed_kmh": 1600.0,
+        "distance_km": 65.3,
+        "missile_eta": true
+      },
+      "category": "Невизначені / швидкісні цілі",
+      "keywords": [
+        "швидкісна/невизначена ціль"
+      ],
+      "level": "danger",
+      "action": "event_only",
+      "state_kind": "event",
+      "text": "Ракета пройшла через Кропивницький у напрямку Олександрії."
+    }
+  ],
+  "Ракета пройшла через Черкащину у напрямку Вінниччини.": [
+    {
+      "timestamp": "2026-06-21T22:32:21.991903+00:00",
+      "source": "check",
+      "username": null,
+      "link": null,
+      "regions": [
+        "Вінницька область",
+        "Черкаська область"
+      ],
+      "locations": [],
+      "direction": {
+        "from_region": "Черкаська область",
+        "to_region": "Вінницька область",
+        "label": "Черкаська область → Вінницька область",
+        "explicit_target": true,
+        "from_location": {
+          "name": "Черкаська область",
+          "region": "Черкаська область",
+          "lat": 49.4444,
+          "lon": 32.0598
+        },
+        "to_location": {
+          "name": "Вінницька область",
+          "region": "Вінницька область",
+          "lat": 49.2328,
+          "lon": 28.481
+        },
+        "direction_update": true,
+        "missile_direction_update": true,
+        "count": 1,
+        "track_family": "missile",
+        "segment_distance_km": 260.3,
+        "eta_source": "Черкаська область",
+        "nearest_mig31_launch_boundary": {
+          "name": "Липецький пусковий район",
+          "region": "Липецька область, РФ",
+          "lat": 52.55,
+          "lon": 39.55
+        },
+        "eta_from_mig31_launch_boundary_minutes": 32,
+        "eta_minutes": 10,
+        "eta_label": "10 хв",
+        "duration_ms": 600000,
+        "speed_kmh": 1600.0,
+        "distance_km": 260.3,
+        "missile_eta": true
+      },
+      "category": "Невизначені / швидкісні цілі",
+      "keywords": [
+        "швидкісна/невизначена ціль"
+      ],
+      "level": "danger",
+      "action": "event_only",
+      "state_kind": "event",
+      "text": "Ракета пройшла через Черкащину у напрямку Вінниччини."
+    }
+  ]
+}

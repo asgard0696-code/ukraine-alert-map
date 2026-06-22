@@ -1,0 +1,373 @@
+{
+  "\"Кинджал\" на Сумщині в напрямку Полтавщини!": [
+    {
+      "timestamp": "2026-06-21T23:57:14.337213+00:00",
+      "source": "check",
+      "username": null,
+      "link": null,
+      "regions": [
+        "Полтавська область",
+        "Сумська область"
+      ],
+      "locations": [],
+      "direction": {
+        "from_region": "Сумська область",
+        "to_region": "Полтавська область",
+        "label": "Сумська область → Полтавська область",
+        "explicit_target": true,
+        "from_location": {
+          "name": "Сумська область",
+          "region": "Сумська область",
+          "lat": 50.9077,
+          "lon": 34.7981
+        },
+        "to_location": {
+          "name": "Полтавська область",
+          "region": "Полтавська область",
+          "lat": 49.5883,
+          "lon": 34.5514
+        },
+        "direction_update": true,
+        "missile_direction_update": true,
+        "count": 1,
+        "track_family": "kinzhal",
+        "segment_distance_km": 147.8,
+        "eta_source": "Сумська область",
+        "nearest_mig31_launch_boundary": {
+          "name": "Липецький пусковий район",
+          "region": "Липецька область, РФ",
+          "lat": 52.55,
+          "lon": 39.55
+        },
+        "eta_from_mig31_launch_boundary_minutes": 12,
+        "eta_minutes": 4,
+        "eta_label": "4 хв",
+        "duration_ms": 240000,
+        "speed_kmh": 2400.0,
+        "distance_km": 147.8,
+        "missile_eta": true
+      },
+      "category": "Балістика",
+      "keywords": [
+        "кинджал"
+      ],
+      "level": "danger",
+      "action": "event_only",
+      "state_kind": "event",
+      "text": "\"Кинджал\" на Сумщині в напрямку Полтавщини!"
+    }
+  ],
+  "Ракета пройшла через Черкащину у напрямку Вінниччини.": [
+    {
+      "timestamp": "2026-06-21T23:57:15.339686+00:00",
+      "source": "check",
+      "username": null,
+      "link": null,
+      "regions": [
+        "Вінницька область",
+        "Черкаська область"
+      ],
+      "locations": [],
+      "direction": {
+        "from_region": "Черкаська область",
+        "to_region": "Вінницька область",
+        "label": "Черкаська область → Вінницька область",
+        "explicit_target": true,
+        "from_location": {
+          "name": "Черкаська область",
+          "region": "Черкаська область",
+          "lat": 49.4444,
+          "lon": 32.0598
+        },
+        "to_location": {
+          "name": "Вінницька область",
+          "region": "Вінницька область",
+          "lat": 49.2328,
+          "lon": 28.481
+        },
+        "direction_update": true,
+        "missile_direction_update": true,
+        "count": 1,
+        "track_family": "missile",
+        "segment_distance_km": 260.3,
+        "eta_source": "Черкаська область",
+        "nearest_mig31_launch_boundary": {
+          "name": "Липецький пусковий район",
+          "region": "Липецька область, РФ",
+          "lat": 52.55,
+          "lon": 39.55
+        },
+        "eta_from_mig31_launch_boundary_minutes": 61,
+        "eta_minutes": 18,
+        "eta_label": "18 хв",
+        "duration_ms": 1080000,
+        "speed_kmh": 850.0,
+        "distance_km": 260.3,
+        "missile_eta": true
+      },
+      "category": "Крилаті ракети",
+      "keywords": [
+        "ракета після пуску з району/рубежу МіГ-31К",
+        "швидкісна/невизначена ціль"
+      ],
+      "level": "danger",
+      "action": "event_only",
+      "state_kind": "event",
+      "text": "Ракета пройшла через Черкащину у напрямку Вінниччини."
+    }
+  ],
+  "Ракета пройшла через Київщину у напрямку Житомира.": [
+    {
+      "timestamp": "2026-06-21T23:57:16.279083+00:00",
+      "source": "check",
+      "username": null,
+      "link": null,
+      "regions": [
+        "Житомирська область",
+        "Київська область"
+      ],
+      "locations": [
+        {
+          "name": "Житомир",
+          "region": "Житомирська область",
+          "lat": 50.2547,
+          "lon": 28.6587,
+          "alias": "житомира",
+          "kind": "location"
+        }
+      ],
+      "direction": {
+        "from_region": "Київська область",
+        "to_region": "Житомирська область",
+        "to_location": {
+          "name": "Житомир",
+          "region": "Житомирська область",
+          "lat": 50.2547,
+          "lon": 28.6587
+        },
+        "label": "Київська область → Житомир",
+        "explicit_target": true,
+        "from_location": {
+          "name": "Київська область",
+          "region": "Київська область",
+          "lat": 50.0529,
+          "lon": 30.7667
+        },
+        "direction_update": true,
+        "missile_direction_update": true,
+        "count": 1,
+        "track_family": "missile",
+        "segment_distance_km": 151.8,
+        "eta_source": "Київська область",
+        "nearest_mig31_launch_boundary": {
+          "name": "Липецький пусковий район",
+          "region": "Липецька область, РФ",
+          "lat": 52.55,
+          "lon": 39.55
+        },
+        "eta_from_mig31_launch_boundary_minutes": 56,
+        "eta_minutes": 11,
+        "eta_label": "11 хв",
+        "duration_ms": 660000,
+        "speed_kmh": 850.0,
+        "distance_km": 151.8,
+        "missile_eta": true
+      },
+      "category": "Крилаті ракети",
+      "keywords": [
+        "ракета після пуску з району/рубежу МіГ-31К",
+        "швидкісна/невизначена ціль"
+      ],
+      "level": "danger",
+      "action": "event_only",
+      "state_kind": "event",
+      "text": "Ракета пройшла через Київщину у напрямку Житомира."
+    }
+  ],
+  "Вся Україна - ракетна небезпека!\n🛫 Зафіксовано зліт МіГ-31К!": [
+    {
+      "timestamp": "2026-06-21T23:57:16.458129+00:00",
+      "source": "check",
+      "username": null,
+      "link": null,
+      "regions": [
+        "Тамбовська область, РФ"
+      ],
+      "locations": [
+        {
+          "name": "Тамбовський пусковий район",
+          "region": "Тамбовська область, РФ",
+          "lat": 52.75,
+          "lon": 41.45
+        }
+      ],
+      "direction": {
+        "to_region": "Тамбовська область, РФ",
+        "to_location": {
+          "name": "Тамбовський пусковий район",
+          "region": "Тамбовська область, РФ",
+          "lat": 52.75,
+          "lon": 41.45
+        },
+        "label": "авіація → Тамбовський пусковий район",
+        "aircraft_launch_boundary": true,
+        "launch_boundaries": [
+          {
+            "name": "Саваслейка / Нижньогородська обл.",
+            "region": "Нижньогородська область, РФ",
+            "lat": 55.4,
+            "lon": 42.3
+          },
+          {
+            "name": "Тамбовський пусковий район",
+            "region": "Тамбовська область, РФ",
+            "lat": 52.75,
+            "lon": 41.45
+          },
+          {
+            "name": "Липецький пусковий район",
+            "region": "Липецька область, РФ",
+            "lat": 52.55,
+            "lon": 39.55
+          },
+          {
+            "name": "Волгоградський пусковий район",
+            "region": "Волгоградська область, РФ",
+            "lat": 49.1,
+            "lon": 44.5
+          }
+        ],
+        "loop": true,
+        "patrol_route": [
+          {
+            "name": "Тамбовський пусковий район",
+            "region": "Тамбовська область, РФ",
+            "lat": 52.75,
+            "lon": 41.45
+          },
+          {
+            "name": "Липецький пусковий район",
+            "region": "Липецька область, РФ",
+            "lat": 52.55,
+            "lon": 39.55
+          },
+          {
+            "name": "Волгоградський пусковий район",
+            "region": "Волгоградська область, РФ",
+            "lat": 49.1,
+            "lon": 44.5
+          },
+          {
+            "name": "Тамбовський пусковий район",
+            "region": "Тамбовська область, РФ",
+            "lat": 52.75,
+            "lon": 41.45
+          }
+        ],
+        "patrol_segment_minutes": [
+          13,
+          50,
+          44
+        ],
+        "eta_minutes": 13,
+        "eta_label": "13 хв",
+        "duration_ms": 6420000,
+        "speed_kmh": 620.0,
+        "distance_km": 1106.2,
+        "from_region": "Тамбовська область, РФ",
+        "from_location": {
+          "name": "авіація на підході до Тамбовський пусковий район",
+          "region": "Тамбовська область, РФ",
+          "lat": 52.55,
+          "lon": 41.290000000000006
+        },
+        "local_route": true,
+        "inferred_source": true,
+        "count": 1
+      },
+      "category": "Авіація / МіГ-31К",
+      "keywords": [
+        "МіГ-31К",
+        "авіація",
+        "зліт",
+        "міг-31к",
+        "ракетна небезпека"
+      ],
+      "level": "warning",
+      "action": "event_only",
+      "state_kind": "event",
+      "text": "Вся Україна - ракетна небезпека!\n🛫 Зафіксовано зліт МіГ-31К!"
+    }
+  ],
+  "Відбій загрози по МіГ-31К.": [
+    {
+      "timestamp": "2026-06-21T23:57:16.955726+00:00",
+      "source": "check",
+      "username": null,
+      "link": null,
+      "regions": [
+        "Нижньогородська область, РФ"
+      ],
+      "locations": [
+        {
+          "name": "Тамбовський пусковий район",
+          "region": "Тамбовська область, РФ",
+          "lat": 52.75,
+          "lon": 41.45
+        },
+        {
+          "name": "Аеродром «Саваслейка»",
+          "region": "Нижньогородська область, РФ",
+          "lat": 55.4,
+          "lon": 42.3
+        }
+      ],
+      "direction": {
+        "from_region": "Тамбовська область, РФ",
+        "from_location": {
+          "name": "Тамбовський пусковий район",
+          "region": "Тамбовська область, РФ",
+          "lat": 52.75,
+          "lon": 41.45
+        },
+        "to_region": "Нижньогородська область, РФ",
+        "to_location": {
+          "name": "Аеродром «Саваслейка»",
+          "region": "Нижньогородська область, РФ",
+          "lat": 55.4,
+          "lon": 42.3
+        },
+        "route": [
+          {
+            "name": "Тамбовський пусковий район",
+            "region": "Тамбовська область, РФ",
+            "lat": 52.75,
+            "lon": 41.45
+          },
+          {
+            "name": "Аеродром «Саваслейка»",
+            "region": "Нижньогородська область, РФ",
+            "lat": 55.4,
+            "lon": 42.3
+          }
+        ],
+        "label": "МіГ-31К повертається на Саваслейку",
+        "return_to_base": true,
+        "eta_minutes": 29,
+        "eta_label": "29 хв",
+        "duration_ms": 1740000,
+        "speed_kmh": 620.0,
+        "distance_km": 299.8
+      },
+      "category": "Авіація / МіГ-31К",
+      "keywords": [
+        "міг-31к",
+        "відбій/повернення МіГ-31К"
+      ],
+      "level": "danger",
+      "action": "event_only",
+      "state_kind": "event",
+      "text": "Відбій загрози по МіГ-31К."
+    }
+  ]
+}

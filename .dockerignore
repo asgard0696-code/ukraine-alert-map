@@ -1,0 +1,13 @@
+.git
+.gitignore
+.env
+*.session
+*.session-journal
+__pycache__/
+*.pyc
+.pytest_cache/
+.vscode/
+.idea/
+map_events.jsonl
+*.log
+backup_before_*/

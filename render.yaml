@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: telegram-alert-map
+    env: docker
+    plan: free
+    autoDeploy: false
+    healthCheckPath: /api/state
+    envVars:
+      - key: PYTHONUNBUFFERED
+        value: "1"
+      - key: TZ
+        value: Europe/Kyiv
+      - key: RESTART_WORKERS
+        value: "1"
+      # Заповни ці значення в Render Dashboard -> Environment.
+      # Не вписуй секрети прямо в render.yaml, якщо файл іде в GitHub.
+      - key: API_ID
+        sync: false
+      - key: API_HASH
+        sync: false
+      - key: STRING_SESSION
+        sync: false
+      - key: UKRAINE_ALARM_API_TOKEN
+        sync: false

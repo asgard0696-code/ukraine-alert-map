@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Карта сповіщень України</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #111821;
+      color: #f8fafc;
+    }
+    #layout {
+      display: grid;
+      grid-template-rows: 74px 1fr;
+      height: 100%;
+      background: #111821;
+    }
+    #topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      background: #272b31;
+      border-bottom: 1px solid #313943;
+      box-sizing: border-box;
+    }
+    #brand { display: flex; align-items: center; gap: 14px; }
+    #logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #1d4ed8 0%, #1d4ed8 50%, #facc15 50%, #facc15 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 900;
+      font-size: 22px;
+    }
+    #brand-title { font-size: 20px; font-weight: 800; line-height: 1.15; }
+    #brand-subtitle { color: #a6b0bd; margin-top: 2px; font-size: 15px; }
+    #nav { display: flex; gap: 22px; align-items: center; font-weight: 700; color: #f8fafc; }
+    .lang-toggle {
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.08);
+      color: #f8fafc;
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-weight: 900;
+      cursor: pointer;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+    .lang-toggle:hover { background: rgba(255,255,255,0.16); }
+    
+    .nav-action {
+      border: 0;
+      background: transparent;
+      color: #f8fafc;
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 8px 10px;
+      border-radius: 8px;
+      line-height: 1;
+    }
+    .nav-action:hover,
+    .nav-action.active {
+      background: rgba(255,255,255,0.10);
+      color: #ffffff;
+    }
+    .floating-panel {
+      position: fixed;
+      top: 96px;
+      right: 338px;
+      z-index: 3000;
+      width: 330px;
+      max-height: 72vh;
+      overflow: hidden;
+      background: rgba(15, 28, 46, 0.98);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 13px;
+      box-shadow: 0 16px 36px rgba(0,0,0,0.42);
+      display: none;
+    }
+    .floating-panel.open { display: block !important; }
+    .floating-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .floating-panel-title {
+      font-size: 15px;
+      font-weight: 900;
+    }
+    .floating-panel-close {
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.08);
+      color: #f8fafc;
+      border-radius: 8px;
+      font-weight: 900;
+      cursor: pointer;
+      width: 30px;
+      height: 30px;
+    }
+    .floating-panel-body {
+      padding: 10px 12px 12px;
+      max-height: calc(72vh - 54px);
+      overflow-y: auto;
+    }
+    .region-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+    .region-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.04);
+      color: #f8fafc;
+      border-radius: 9px;
+      padding: 8px 9px;
+      cursor: pointer;
+      text-align: left;
+      font-weight: 700;
+    }
+    .region-item:hover { background: rgba(255,255,255,0.10); }
+    .stat-pill { display:inline-block; margin:2px 4px 2px 0; padding:2px 6px; border-radius:999px; background:rgba(148,163,184,.18); color:#dbeafe; font-size:12px; }
+    .region-status {
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
+      flex: 0 0 auto;
+      background: #3a4656;
+      box-shadow: 0 0 0 2px rgba(255,255,255,0.05);
+    }
+    .region-status.danger { background: #e1564f; }
+    .region-status.warning { background: #fb8c00; }
+    .region-status.clear { background: #10b981; }
+    .safe-card {
+      color: #d6dde7;
+      line-height: 1.42;
+      font-size: 13px;
+    }
+    .safe-card b { color: #ffffff; }
+    .safe-list {
+      margin: 10px 0 0 0;
+      padding-left: 18px;
+    }
+    .safe-list li { margin: 6px 0; }
+
+    #main { display: grid; grid-template-columns: minmax(0, 1fr) 320px; min-height: 0; }
+    #map-wrap { position: relative; background: #0b3f5f; min-width: 0; }
+    #map { width: 100%; height: 100%; background: #0b3f5f; }
+    .leaflet-container { background: #0b3f5f; }
+    #panel {
+      border-left: 1px solid #2b3440;
+      padding: 14px;
+      overflow-y: auto;
+      background: #111821;
+      box-sizing: border-box;
+    }
+    h1 { font-size: 20px; margin: 0 0 8px; }
+    h2 { font-size: 16px; margin: 18px 0 10px; }
+    .muted { color: #a6b0bd; font-size: 13px; line-height: 1.38; }
+    .status {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      margin: 10px 0;
+      background: #26313d;
+    }
+    .legend-map {
+      position: absolute;
+      left: 24px;
+      bottom: 24px;
+      z-index: 800;
+      background: rgba(17,24,33,0.86);
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.28);
+    }
+    .legend-row { display: flex; align-items: center; gap: 7px; margin: 5px 0; font-weight: 700; font-size: 12px; }
+    .box { width: 16px; height: 16px; border-radius: 4px; display: inline-block; flex: 0 0 16px; }
+    .event {
+      border: 1px solid #374151;
+      border-radius: 11px;
+      padding: 11px;
+      margin: 10px 0;
+      background: #1b2430;
+    }
+    .event.danger { border-color: #ffffff; }
+    .event.warning { border-color: #f59e0b; }
+    .event.info { border-color: #3b82f6; }
+    .event.clear { border-color: #10b981; }
+    .event-title { font-weight: 800; margin-bottom: 5px; }
+    .event-time { color: #a6b0bd; font-size: 12px; margin-bottom: 7px; }
+    .event-text { white-space: pre-wrap; font-size: 13px; line-height: 1.35; max-height: 190px; overflow: hidden; }
+    a { color: #93c5fd; }
+    .region-label {
+      color: #f8fafc;
+      font-weight: 800;
+      font-size: 12px;
+      line-height: 1;
+      text-shadow: 0 1px 3px #000, 0 0 4px #000;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .map-note {
+      position: absolute;
+      right: 18px;
+      bottom: 16px;
+      z-index: 800;
+      color: rgba(248,250,252,0.42);
+      font-size: 12px;
+      text-align: right;
+    }
+    .leaflet-control-zoom a {
+      background: #1f2937 !important;
+      color: #f8fafc !important;
+      border-bottom-color: #374151 !important;
+    }
+    .leaflet-container { background: #111821; }
+    .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: #111827; color: #f8fafc; }
+
+    
+    
+    
+    .threat-panel-checkbox {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .threat-board {
+      position: absolute;
+      right: 14px;
+      top: 110px;
+      z-index: 820;
+      width: 216px;
+      background: rgba(15, 28, 46, 0.94);
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: 12px;
+      padding: 8px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.34);
+      backdrop-filter: blur(4px);
+      transition: width .18s ease, padding .18s ease, opacity .18s ease;
+    }
+    #threatPanelToggle:checked + .threat-board,
+    .threat-board.collapsed {
+      width: 44px;
+      padding: 6px;
+    }
+    .threat-board-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .threat-board-title {
+      font-weight: 900;
+      font-size: 12px;
+      color: #f8fafc;
+      white-space: nowrap;
+    }
+    .threat-toggle {
+      width: 30px;
+      height: 30px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.08);
+      color: #f8fafc;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .threat-toggle:hover {
+      background: rgba(255,255,255,0.15);
+    }
+    .threat-toggle .arrow-closed { display: none; }
+    #threatPanelToggle:checked + .threat-board .threat-toggle .arrow-open { display: none; }
+    #threatPanelToggle:checked + .threat-board .threat-toggle .arrow-closed { display: inline; }
+    #threatPanelToggle:checked + .threat-board .threat-board-title,
+    #threatPanelToggle:checked + .threat-board .threat-content,
+    .threat-board.collapsed .threat-board-title,
+    .threat-board.collapsed .threat-content {
+      display: none;
+    }
+    #threatPanelToggle:checked + .threat-board .threat-board-head,
+    .threat-board.collapsed .threat-board-head {
+      justify-content: center;
+      margin-bottom: 0;
+    }
+    .threat-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 5px 0;
+      color: #f8fafc;
+    }
+    .threat-glyph {
+      width: 30px;
+      height: 24px;
+      flex: 0 0 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .threat-glyph svg {
+      width: 30px;
+      height: 24px;
+      display: block;
+      filter: drop-shadow(0 1px 1px rgba(0,0,0,0.38));
+    }
+
+    .threat-glyph img.threat-asset-icon {
+      width: 30px;
+      height: 24px;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 1px 1px rgba(0,0,0,0.58));
+    }
+    .threat-map-marker img.threat-marker-img,
+    .gm-threat-marker img.threat-marker-img {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 1px 2px rgba(0,0,0,0.85));
+    }
+    .threat-label {
+      font-size: 10px;
+      line-height: 1.05;
+    }
+    .threat-label strong {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 1px;
+    }
+    .threat-small {
+      color: #a6b0bd;
+      font-size: 9px;
+      font-weight: 500;
+      line-height: 1.05;
+    }
+    .event-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .event-badge {
+      min-width: 30px;
+      height: 22px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 900;
+      color: #fff;
+      background: #4b5563;
+      padding: 0 6px;
+    }
+
+
+
+
+
+    .compass-control {
+      width: 92px;
+      height: 92px;
+      background: rgba(15, 28, 46, 0.92);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 999px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+      backdrop-filter: blur(4px);
+      cursor: pointer;
+      position: relative;
+      margin: 14px 0 0 14px !important;
+      transition: transform .15s ease, background .15s ease;
+    }
+    .compass-control:hover {
+      background: rgba(21, 36, 58, 0.98);
+      transform: scale(1.03);
+    }
+    .compass-control svg {
+      width: 92px;
+      height: 92px;
+      display: block;
+    }
+    .compass-letter {
+      font-family: Arial, sans-serif;
+      font-weight: 900;
+      font-size: 9px;
+      fill: #f8fafc;
+      text-anchor: middle;
+      dominant-baseline: middle;
+      text-shadow: 0 1px 3px #000;
+    }
+    .compass-reset-hint {
+      position: absolute;
+      left: 50%;
+      bottom: -22px;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      font-size: 10px;
+      color: rgba(248,250,252,0.7);
+      background: rgba(15, 28, 46, 0.82);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 999px;
+      padding: 2px 7px;
+      pointer-events: none;
+    }
+
+    .threat-map-div-icon {
+      background: transparent !important;
+      border: 0 !important;
+    }
+    .threat-map-marker {
+      position: relative;
+      width: 46px;
+      height: 46px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(15, 28, 46, 0.96);
+      border: 2px solid rgba(255,255,255,0.65);
+      box-shadow: 0 0 0 4px rgba(245,158,11,0.22), 0 10px 22px rgba(0,0,0,0.48);
+      animation: threatPulse 1.45s ease-in-out infinite;
+    }
+    .threat-map-marker svg {
+      width: 34px;
+      height: 34px;
+      display: block;
+      filter: drop-shadow(0 1px 1px rgba(0,0,0,0.55));
+    }
+    .threat-map-label {
+      position: absolute;
+      left: 50%;
+      top: 42px;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      background: rgba(15, 28, 46, 0.94);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: #f8fafc;
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 900;
+      pointer-events: none;
+    }
+    @keyframes threatPulse {
+      0%, 100% { transform: scale(1); opacity: 0.96; }
+      50% { transform: scale(1.13); opacity: 1; }
+    }
+
+
+
+    .direction-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin: 7px 0;
+      padding: 5px 8px;
+      border-radius: 999px;
+      background: rgba(59,130,246,0.12);
+      border: 1px solid rgba(147,197,253,0.22);
+      color: #dbeafe;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .direction-chip .arrow {
+      color: #93c5fd;
+      font-weight: 900;
+    }
+
+    @media (max-width: 980px) {
+      #layout { grid-template-rows: 66px 1fr; }
+      #nav { display:none; }
+      #main { grid-template-columns: 1fr; grid-template-rows: 62% 38%; }
+      #panel { border-left:0; border-top: 1px solid #2b3440; }
+      #brand-title { font-size: 17px; }
+      .threat-board { display: none; }
+      .floating-panel {
+        right: 12px;
+        left: 12px;
+        top: 12px;
+        width: auto;
+      }
+      #nav { gap: 8px; }
+      .nav-action { padding: 7px 6px; font-size: 13px; }
+    }
+  
+    .gm-threat-icon {
+      background: transparent !important;
+      border: 0 !important;
+    }
+    .gm-threat-marker {
+      position: relative;
+      width: 48px;
+      height: 48px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.96);
+      border: 2px solid rgba(255,255,255,0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 0 4px rgba(245,158,11,0.20), 0 12px 24px rgba(0,0,0,0.55);
+      animation: threatPulse 1.45s ease-in-out infinite;
+    }
+    .gm-threat-marker svg {
+      width: 34px;
+      height: 34px;
+      display: block;
+      filter: drop-shadow(0 1px 1px rgba(0,0,0,0.7));
+    }
+    .gm-threat-label {
+      position: absolute;
+      left: 50%;
+      top: 43px;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      background: rgba(15, 23, 42, 0.98);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 900;
+      pointer-events: none;
+      text-shadow: 0 1px 2px #000;
+    }
+    .gm-arrow-head {
+      background: transparent !important;
+      border: 0 !important;
+    }
+
+  
+    /* Stage 1: стиль карти як у референсі */
+    body {
+      background: #0b1117;
+    }
+    #layout {
+      background: #0b1117;
+    }
+    #topbar {
+      background: #121820;
+      border-bottom: 1px solid rgba(148,163,184,0.16);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.20);
+    }
+    #main {
+      background: #0b1117;
+    }
+    #map-wrap,
+    #map {
+      background:
+        radial-gradient(circle at 48% 54%, rgba(34, 116, 165, 0.22), transparent 38%),
+        linear-gradient(180deg, #0d4f78 0%, #08395a 100%) !important;
+    }
+    .leaflet-container {
+      background: #083f63 !important;
+      font-family: Arial, sans-serif;
+    }
+    .leaflet-control-attribution {
+      display: none !important;
+    }
+    .region-label {
+      width: auto !important;
+      min-width: 64px;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 8px;
+      letter-spacing: 0;
+      line-height: 1;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.95);
+      white-space: nowrap;
+      pointer-events: none;
+      text-align: center;
+      opacity: 0.92;
+    }
+    .region-label-dot {
+      display: inline-block;
+      width: 4px;
+      height: 4px;
+      margin-right: 4px;
+      border-radius: 999px;
+      vertical-align: 1px;
+      background: rgba(229,231,235,0.62);
+      box-shadow: 0 0 0 1px rgba(0,0,0,0.35);
+    }
+    .region-label-text {
+      display: inline-block;
+      padding: 0 1px;
+      transform: scaleX(0.92);
+      transform-origin: center;
+    }
+    .map-note {
+      color: rgba(148,163,184,0.24);
+    }
+    .leaflet-control-zoom a {
+      background: rgba(17,24,39,0.96) !important;
+      color: #e5e7eb !important;
+      border-bottom-color: rgba(148,163,184,0.22) !important;
+    }
+    .leaflet-popup-content-wrapper,
+    .leaflet-popup-tip {
+      background: #111827;
+      color: #f8fafc;
+      border: 1px solid rgba(148,163,184,0.18);
+    }
+    .legend {
+      background: rgba(11,17,23,0.82) !important;
+      border-color: rgba(148,163,184,0.16) !important;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.38) !important;
+    }
+    .legend-item {
+      color: rgba(248,250,252,0.88);
+    }
+    #side {
+      background: #0d141c;
+      border-left: 1px solid rgba(148,163,184,0.14);
+    }
+    .event-card {
+      background: rgba(20, 29, 40, 0.94);
+    }
+
+  
+    /* Stage 2: районна карта України як на зразку */
+    .rayon-label {
+      color: #ffffff;
+      font-size: 7.2px;
+      font-weight: 700;
+      letter-spacing: 0;
+      line-height: 1.02;
+      text-align: center;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.96);
+      pointer-events: none;
+      white-space: normal;
+      opacity: 0.90;
+    }
+    .rayon-label span {
+      display: inline-block;
+      max-width: 72px;
+      padding: 0 1px;
+      transform: scaleX(0.92);
+      transform-origin: center;
+    }
+    .leaflet-pane.rayonPane path {
+      transition: fill-opacity .16s ease, fill .16s ease, stroke .16s ease;
+    }
+
+    .kyiv-city-label {
+      width: auto !important;
+      min-width: 64px;
+      color: #ffffff;
+      font-size: 8px;
+      font-weight: 700;
+      line-height: 1;
+      text-align: center;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.95);
+      pointer-events: none;
+      white-space: nowrap;
+      opacity: 0.92;
+    }
+    .kyiv-city-label span {
+      display: inline-block;
+      padding: 0 1px;
+      transform: scaleX(0.92);
+      transform-origin: center;
+    }
+
+  
+    .safe-event-threat-icon {
+      background: transparent !important;
+      border: 0 !important;
+    }
+    .safe-event-threat-marker {
+      position: relative;
+      width: 50px;
+      height: 50px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.96);
+      border: 2px solid rgba(255,255,255,0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 0 4px rgba(239,68,68,0.24), 0 12px 24px rgba(0,0,0,0.55);
+      animation: threatPulse 1.45s ease-in-out infinite;
+    }
+    .safe-event-threat-marker img {
+      width: 35px;
+      height: 35px;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 1px 2px rgba(0,0,0,0.85));
+    }
+    .safe-event-threat-label {
+      position: absolute;
+      left: 50%;
+      top: 43px;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      background: rgba(15, 23, 42, 0.98);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 900;
+      pointer-events: none;
+      text-shadow: 0 1px 2px #000;
+    }
+    .safe-event-threat-marker .safe-threat-eta-label + .safe-threat-eta-label { display: none !important; }
+    .safe-threat-eta-label {
+      position: absolute;
+      left: 50%;
+      top: 32px;
+      transform: translateX(-50%);
+      z-index: 2;
+      min-width: 34px;
+      text-align: center;
+      white-space: nowrap;
+      background: rgba(15, 23, 42, 0.96);
+      color: #f8fafc;
+      border: 1px solid rgba(56, 189, 248, 0.75);
+      border-radius: 999px;
+      padding: 1px 5px;
+      font-size: 9px;
+      font-weight: 900;
+      line-height: 1.15;
+      pointer-events: none;
+      text-shadow: 0 1px 2px #000;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+    }
+
+  
+    /* v99: на карті показуємо тільки сам знак без круглого фону */
+    .safe-event-threat-marker,
+    .threat-map-marker,
+    .gm-threat-marker {
+      background: transparent !important;
+      border: 0 !important;
+      box-shadow: none !important;
+      animation: none !important;
+    }
+
+    .safe-event-threat-marker img,
+    .threat-map-marker img.threat-marker-img,
+    .gm-threat-marker img.threat-marker-img {
+      width: 32px !important;
+      height: 32px !important;
+      object-fit: contain !important;
+      filter: drop-shadow(0 2px 3px rgba(0,0,0,0.95)) !important;
+    }
+
+    .safe-event-threat-marker svg,
+    .threat-map-marker svg,
+    .gm-threat-marker svg {
+      width: 32px !important;
+      height: 32px !important;
+      filter: drop-shadow(0 2px 3px rgba(0,0,0,0.95)) !important;
+    }
+
+    /* v101: тільки сам знак без підпису */
+    .safe-event-threat-label,
+    .threat-map-label,
+    .gm-threat-label {
+      display: none !important;
+    }
+
+  
+    /* v103: інформативна підказка при наведенні на знак */
+    .safe-threat-tooltip {
+      background: rgba(15, 23, 42, 0.98) !important;
+      color: #f8fafc !important;
+      border: 1px solid rgba(255,255,255,0.20) !important;
+      border-radius: 10px !important;
+      box-shadow: 0 12px 26px rgba(0,0,0,0.45) !important;
+      padding: 0 !important;
+      font-family: Arial, sans-serif !important;
+    }
+    .safe-threat-tooltip::before {
+      border-top-color: rgba(15, 23, 42, 0.98) !important;
+    }
+    .safe-threat-tooltip-inner {
+      min-width: 150px;
+      max-width: 260px;
+      padding: 7px 9px;
+      line-height: 1.22;
+    }
+    .safe-threat-tooltip-title {
+      font-size: 12px;
+      font-weight: 900;
+      color: #ffffff;
+      margin-bottom: 3px;
+    }
+    .safe-threat-tooltip-place {
+      font-size: 12px;
+      font-weight: 800;
+      color: #dbeafe;
+    }
+    .safe-threat-tooltip-region {
+      font-size: 11px;
+      font-weight: 700;
+      color: #b6c3d1;
+      margin-top: 1px;
+    }
+    .safe-threat-tooltip-text {
+      font-size: 11px;
+      font-weight: 600;
+      color: #f8fafc;
+      margin-top: 5px;
+    }
+
+  
+    /* v104: тільки сам знак, без кола і без постійного підпису */
+    .safe-event-threat-icon {
+      background: transparent !important;
+      border: 0 !important;
+    }
+    .safe-event-threat-marker {
+      width: 34px !important;
+      height: 34px !important;
+      background: transparent !important;
+      border: 0 !important;
+      box-shadow: none !important;
+      animation: none !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+    .safe-event-threat-marker img {
+      width: 32px !important;
+      height: 32px !important;
+      object-fit: contain !important;
+      display: block !important;
+      filter: drop-shadow(0 2px 3px rgba(0,0,0,0.95)) !important;
+    }
+    .safe-event-threat-marker.safe-kind-ship {
+      width: 42px !important;
+      height: 42px !important;
+    }
+    .safe-event-threat-marker.safe-kind-ship img {
+      width: 40px !important;
+      height: 40px !important;
+    }
+    .threat-glyph img[src$="threat_uav.png"],
+    .safe-event-threat-marker.safe-kind-uav img,
+    img.threat-marker-img-uav {
+      filter: brightness(0) saturate(100%) invert(93%) sepia(98%) saturate(501%) hue-rotate(359deg) brightness(104%) contrast(103%) drop-shadow(0 2px 3px rgba(0,0,0,0.96)) !important;
+    }
+    .threat-glyph img[src$="threat_recon_uav.png"],
+    .safe-event-threat-marker.safe-kind-recon_uav img,
+    img.threat-marker-img-recon_uav {
+      filter: drop-shadow(0 2px 3px rgba(0,0,0,0.96)) drop-shadow(0 0 3px rgba(165,243,252,0.72)) !important;
+    }
+    .threat-glyph img[src$="threat_cruise_v2.png"],
+    .safe-event-threat-marker.safe-kind-cruise img,
+    img.threat-marker-img-cruise {
+      filter: brightness(0) saturate(100%) invert(80%) sepia(96%) saturate(942%) hue-rotate(358deg) brightness(105%) contrast(104%) drop-shadow(0 2px 3px rgba(0,0,0,0.96)) !important;
+    }
+    .threat-glyph img[src$="threat_ballistic.png"],
+    .safe-event-threat-marker.safe-kind-ballistic img,
+    img.threat-marker-img-ballistic {
+      filter: brightness(0) saturate(100%) invert(82%) sepia(47%) saturate(747%) hue-rotate(170deg) brightness(105%) contrast(103%) drop-shadow(0 2px 3px rgba(0,0,0,0.96)) !important;
+    }
+
+    .threat-glyph img[src$="threat_unknown_fast.png"],
+    .safe-event-threat-marker.safe-kind-unknown_fast img,
+    img.threat-marker-img-unknown_fast {
+      filter: brightness(0) saturate(100%) invert(66%) sepia(98%) saturate(1978%) hue-rotate(180deg) brightness(102%) contrast(104%) drop-shadow(0 2px 3px rgba(0,0,0,0.96)) !important;
+    }
+    .threat-glyph img[src$="threat_oreshnik_v2.png"],
+    .safe-event-threat-marker.safe-kind-oreshnik img,
+    img.threat-marker-img-oreshnik {
+      filter: brightness(0) saturate(100%) invert(77%) sepia(78%) saturate(467%) hue-rotate(244deg) brightness(105%) contrast(103%) drop-shadow(0 2px 3px rgba(0,0,0,0.96)) !important;
+    }
+    .threat-glyph img[src$="threat_kab_v2.png"],
+    .safe-event-threat-marker.safe-kind-kab img,
+    img.threat-marker-img-kab {
+      filter: brightness(0) saturate(100%) invert(78%) sepia(91%) saturate(511%) hue-rotate(289deg) brightness(105%) contrast(104%) drop-shadow(0 2px 3px rgba(0,0,0,0.96)) !important;
+    }
+    .threat-glyph img[src$="threat_air_v2.png"],
+    .safe-event-threat-marker.safe-kind-air img,
+    img.threat-marker-img-air {
+      filter: brightness(0) saturate(100%) invert(73%) sepia(95%) saturate(577%) hue-rotate(169deg) brightness(104%) contrast(104%) drop-shadow(0 2px 3px rgba(0,0,0,0.96)) !important;
+    }
+    .threat-glyph img[src$="threat_ship_v2.png"],
+    .safe-event-threat-marker.safe-kind-ship img,
+    img.threat-marker-img-ship {
+      filter: brightness(0) saturate(100%) invert(91%) sepia(54%) saturate(1128%) hue-rotate(119deg) brightness(103%) contrast(104%) drop-shadow(0 2px 3px rgba(0,0,0,0.96)) !important;
+    }
+    .threat-glyph img[src$="threat_launch_crossed.svg"],
+    .safe-event-threat-marker.safe-kind-launch img,
+    img.threat-marker-img-launch {
+      filter: drop-shadow(0 2px 3px rgba(0,0,0,0.96)) !important;
+    }
+    .threat-glyph img[src$="threat_ppo_system.svg"],
+    .safe-event-threat-marker.safe-kind-ppo img,
+    img.threat-marker-img-ppo {
+      filter: drop-shadow(0 2px 3px rgba(0,0,0,0.96)) !important;
+    }
+    .threat-glyph img[src$="threat_explosion_v2.png"],
+    .safe-event-threat-marker.safe-kind-explosion img,
+    img.threat-marker-img-explosion {
+      filter: drop-shadow(0 2px 3px rgba(0,0,0,0.96)) drop-shadow(0 0 5px rgba(255,145,0,0.72)) !important;
+    }
+    .safe-event-threat-label {
+      display: none !important;
+    }
+
+    @keyframes oreshnikMapBlink {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.42; transform: scale(0.94); }
+    }
+
+    @keyframes explosionMapBurst {
+      0%, 100% { opacity: 0.58; transform: scale(0.78); }
+      22% { opacity: 1; transform: scale(1.18); }
+      48% { opacity: 0.9; transform: scale(0.98); }
+      70% { opacity: 1; transform: scale(1.08); }
+    }
+
+    .safe-event-threat-marker.safe-kind-explosion img,
+    .threat-map-marker.threat-kind-explosion img.threat-marker-img-explosion,
+    .gm-threat-marker.threat-kind-explosion img.threat-marker-img-explosion {
+      width: 38px !important;
+      height: 38px !important;
+      object-fit: contain !important;
+      transform-origin: 50% 82% !important;
+      animation: explosionMapBurst 1.35s ease-in-out infinite !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .safe-event-threat-marker.safe-kind-explosion img,
+      .threat-map-marker.threat-kind-explosion img.threat-marker-img-explosion,
+      .gm-threat-marker.threat-kind-explosion img.threat-marker-img-explosion {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+
+    .safe-event-threat-marker.safe-kind-oreshnik,
+    .safe-event-threat-marker.safe-kind-ppo,
+    .threat-map-marker.threat-kind-oreshnik,
+    .threat-map-marker.threat-kind-ppo,
+    .gm-threat-marker.threat-kind-oreshnik,
+    .gm-threat-marker.threat-kind-ppo {
+      width: 38px !important;
+      height: 38px !important;
+      border: 2px solid #ffffff !important;
+      border-radius: 50% !important;
+      background: rgba(8, 15, 26, 0.72) !important;
+      box-shadow: 0 0 8px rgba(255,255,255,0.72) !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      animation: oreshnikMapBlink 2.8s ease-in-out infinite !important;
+      transform-origin: center !important;
+    }
+
+    .safe-event-threat-marker.safe-kind-oreshnik img,
+    .threat-map-marker.threat-kind-oreshnik img.threat-marker-img-oreshnik,
+    .gm-threat-marker.threat-kind-oreshnik img.threat-marker-img-oreshnik {
+      width: 25px !important;
+      height: 25px !important;
+      filter: brightness(0) saturate(100%) invert(77%) sepia(78%) saturate(467%) hue-rotate(244deg) brightness(105%) contrast(103%) drop-shadow(0 1px 2px rgba(0,0,0,0.95)) !important;
+    }
+
+    .safe-event-threat-marker.safe-kind-ppo img,
+    .threat-map-marker.threat-kind-ppo img.threat-marker-img-ppo,
+    .gm-threat-marker.threat-kind-ppo img.threat-marker-img-ppo {
+      width: 27px !important;
+      height: 27px !important;
+      filter: drop-shadow(0 1px 2px rgba(0,0,0,0.95)) !important;
+    }
+    .safe-threat-tooltip {
+      background: rgba(15, 23, 42, 0.98) !important;
+      color: #f8fafc !important;
+      border: 1px solid rgba(255,255,255,0.20) !important;
+      border-radius: 10px !important;
+      box-shadow: 0 12px 26px rgba(0,0,0,0.45) !important;
+      padding: 0 !important;
+      font-family: Arial, sans-serif !important;
+    }
+    .safe-threat-tooltip-inner {
+      min-width: 150px;
+      max-width: 260px;
+      padding: 7px 9px;
+      line-height: 1.22;
+    }
+    .safe-threat-tooltip-title {
+      font-size: 12px;
+      font-weight: 900;
+      color: #ffffff;
+      margin-bottom: 3px;
+    }
+    .safe-threat-tooltip-place {
+      font-size: 12px;
+      font-weight: 800;
+      color: #dbeafe;
+    }
+    .safe-threat-tooltip-region {
+      font-size: 11px;
+      font-weight: 700;
+      color: #b6c3d1;
+      margin-top: 1px;
+    }
+    .safe-threat-tooltip-text {
+      font-size: 11px;
+      font-weight: 600;
+      color: #f8fafc;
+      margin-top: 5px;
+    }
+
+    .safe-launch-boundary-label {
+      display: inline-block;
+      max-width: 190px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(10, 18, 32, 0.92);
+      border: 1px solid rgba(96,165,250,0.75);
+      color: #e0faff;
+      font-size: 10px;
+      font-weight: 900;
+      line-height: 1.08;
+      text-align: center;
+      text-shadow: 0 1px 2px #000;
+      white-space: nowrap;
+      pointer-events: none;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.45), 0 0 10px rgba(56,189,248,0.28);
+    }
+    .safe-launch-boundary-label.is-target {
+      border-color: rgba(0,229,255,0.95);
+      color: #ffffff;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.50), 0 0 14px rgba(0,229,255,0.42);
+    }
+    .safe-launch-boundary-icon {
+      background: transparent !important;
+      border: 0 !important;
+    }
+
+  </style>
+</head>
+<body>
+<div id="layout">
+  <header id="topbar">
+    <div id="brand">
+      <div id="logo">UA</div>
+      <div>
+        <div id="brand-title" data-i18n="brandTitle">Карта сповіщень України</div>
+      </div>
+    </div>
+    <nav id="nav">
+      <button class="nav-action" id="navRegions" type="button" data-i18n="navRegions">Регіони</button>
+      <button class="nav-action" id="navEvents" type="button" data-i18n="navEvents">Останні події</button>
+      <button class="nav-action" id="navSafe" type="button" data-i18n="navSafe">Безпечний режим</button>
+      <button id="langToggle" class="lang-toggle" type="button">EN</button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section id="map-wrap">
+      <div id="map"></div>
+
+      <div id="floatingPanel" class="floating-panel" aria-hidden="true">
+        <div class="floating-panel-head">
+          <div id="floatingPanelTitle" class="floating-panel-title">Панель</div>
+          <button id="floatingPanelClose" class="floating-panel-close" type="button">×</button>
+        </div>
+        <div id="floatingPanelBody" class="floating-panel-body"></div>
+      </div>
+
+
+      
+      
+      
+      <input type="checkbox" id="threatPanelToggle" class="threat-panel-checkbox">
+      <div class="threat-board" id="threatBoard">
+        <div class="threat-board-head">
+          <div class="threat-board-title" data-i18n="threatTypes">Типи повідомлень</div>
+          <label class="threat-toggle" id="threatPanelButton" for="threatPanelToggle" title="Згорнути / розгорнути панель"><span class="arrow-open">‹</span><span class="arrow-closed">›</span></label>
+        </div>
+
+        <div class="threat-content">
+          <div class="threat-row">
+            <span class="threat-glyph" title="БПЛ">
+              <img class="threat-asset-icon" src="/static/icons/threat_uav.png" alt="БПЛ">
+            </span>
+            <div class="threat-label">
+              <strong data-i18n="typeUav">БПЛ</strong>
+              <div class="threat-small" data-i18n="typeUavSmall">шахед, дрон, geran</div>
+            </div>
+          </div>
+
+          <div class="threat-row">
+            <span class="threat-glyph" title="Розвідувальні БПЛА">
+              <img class="threat-asset-icon" src="/static/icons/threat_recon_uav.png" alt="Розвідувальні БПЛА">
+            </span>
+            <div class="threat-label">
+              <strong data-i18n="typeReconUav">Розвідувальні БПЛА</strong>
+              <div class="threat-small" data-i18n="typeReconUavSmall">розвідники, коригувальники</div>
+            </div>
+          </div>
+
+          <div class="threat-row">
+            <span class="threat-glyph" title="Крилаті ракети">
+              <img class="threat-asset-icon" src="/static/icons/threat_cruise_v2.png" alt="Крилаті ракети">
+            </span>
+            <div class="threat-label">
+              <strong data-i18n="typeCruise">Крилаті ракети</strong>
+              <div class="threat-small" data-i18n="typeCruiseSmall">Х-101, Х-555, Х-59, Калібр, Х-55, Х-22 «Буря» / Х-32, Х-59 / Х-69</div>
+            </div>
+          </div>
+
+          <div class="threat-row">
+            <span class="threat-glyph" title="Балістика">
+              <img class="threat-asset-icon" src="/static/icons/threat_ballistic.png" alt="Балістика">
+            </span>
+            <div class="threat-label">
+              <strong data-i18n="typeBallistic">Балістика</strong>
+              <div class="threat-small" data-i18n="typeBallisticSmall">Іскандер, Кинджал</div>
+            </div>
+          </div>
+
+          <div class="threat-row">
+            <span class="threat-glyph" title="Невизначені / швидкісні цілі">
+              <img class="threat-asset-icon" src="/static/icons/threat_unknown_fast.png" alt="Невизначені / швидкісні цілі">
+            </span>
+            <div class="threat-label">
+              <strong data-i18n="typeUnknownFast">Невизначені / швидкісні цілі</strong>
+            </div>
+          </div>
+
+          <div class="threat-row">
+            <span class="threat-glyph" title="Загроза (Орешник)">
+              <img class="threat-asset-icon" src="/static/icons/threat_oreshnik_v2.png" alt="Загроза (Орешник)">
+            </span>
+            <div class="threat-label">
+              <strong data-i18n="typeOreshnik">Загроза (Орешник)</strong>
+              <div class="threat-small" data-i18n="typeOreshnikSmall">балістична загроза</div>
+            </div>
+          </div>
+
+
+          <div class="threat-row">
+            <span class="threat-glyph" title="КАБ / авіабомби">
+              <img class="threat-asset-icon" src="/static/icons/threat_kab_v2.png" alt="КАБ / авіабомби">
+            </span>
+            <div class="threat-label">
+              <strong data-i18n="typeKab">КАБ / авіабомби</strong>
+              <div class="threat-small" data-i18n="typeKabSmall">керовані авіабомби</div>
+            </div>
+          </div>
+
+          <div class="threat-row">
+            <span class="threat-glyph" title="МіГ-31К">
+              <img class="threat-asset-icon" src="/static/icons/threat_air_mig31k.png" alt="МіГ-31К">
+            </span>
+            <div class="threat-label">
+              <strong data-i18n="typeAirMig31k">МіГ-31К</strong>
+              <div class="threat-small" data-i18n="typeAirMig31kSmall">аеробалістичний носій</div>
+            </div>
+          </div>
+
+          <div class="threat-row">
+            <span class="threat-glyph" title="Су-34 / Су-35">
+              <img class="threat-asset-icon" src="/static/icons/threat_air_su34_35.png" alt="Су-34 / Су-35">
+            </span>
+            <div class="threat-label">
+              <strong data-i18n="typeAirSu34_35">Су-34 / Су-35</strong>
+              <div class="threat-small" data-i18n="typeAirSu34_35Small">тактична авіація</div>
+            </div>
+          </div>
+
+          <div class="threat-row">
+            <span class="threat-glyph" title="Ту-95МС">
+              <img class="threat-asset-icon" src="/static/icons/threat_air_tu95ms.png" alt="Ту-95МС">
+            </span>
+            <div class="threat-label">
+              <strong data-i18n="typeAirTu95ms">Ту-95МС</strong>
+              <div class="threat-small" data-i18n="typeAirTu95msSmall">стратегічна авіація</div>
+            </div>
+          </div>
+
+          <div class="threat-row">
+            <span class="threat-glyph" title="Ту-22М3">
+              <img class="threat-asset-icon" src="/static/icons/threat_air_tu22m3.png" alt="Ту-22М3">
+            </span>
+            <div class="threat-label">
+              <strong data-i18n="typeAirTu22m3">Ту-22М3</strong>
+              <div class="threat-small" data-i18n="typeAirTu22m3Small">дальній бомбардувальник</div>
+            </div>
+          </div>
+
+
+          <div class="threat-row">
+            <span class="threat-glyph" title="Кораблі / ракетоносії">
+              <img class="threat-asset-icon" src="/static/icons/threat_ship_v2.png" alt="Кораблі / ракетоносії">
+            </span>
+            <div class="threat-label">
+              <strong>Кораблі / ракетоносії</strong>
+              <div class="threat-small">кораблі, Калібри в морі</div>
+            </div>
+          </div>
+
+          <div class="threat-row">
+            <span class="threat-glyph" title="Імітація">
+              <img class="threat-asset-icon" src="/static/icons/threat_launch_crossed.svg" alt="Імітація">
+            </span>
+            <div class="threat-label">
+              <strong data-i18n="typeLaunch">Імітація</strong>
+              <div class="threat-small" data-i18n="typeLaunchSmall">імітаційна ціль</div>
+            </div>
+          </div>
+
+          <div class="threat-row">
+            <span class="threat-glyph" title="ППО">
+              <img class="threat-asset-icon" src="/static/icons/threat_ppo_system.svg" alt="ППО">
+            </span>
+            <div class="threat-label">
+              <strong data-i18n="typePpo">ППО</strong>
+              <div class="threat-small" data-i18n="typePpoSmall">робота ППО, збиття</div>
+            </div>
+          </div>
+
+          <div class="threat-row">
+            <span class="threat-glyph" title="Вибухи">
+              <img class="threat-asset-icon" src="/static/icons/threat_explosion_v2.png" alt="Вибухи">
+            </span>
+            <div class="threat-label">
+              <strong data-i18n="typeExplosion">Вибухи</strong>
+              <div class="threat-small" data-i18n="typeExplosionSmall">вибух, детонація</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+<div class="legend-map">
+        <div class="legend-row"><span class="box" style="background:#e1564f"></span> <span data-i18n="legendActive">Активна повітряна тривога</span></div>
+        <div class="legend-row"><span class="box" style="background:#fb8c00"></span> <span data-i18n="legendJournal">Інші повідомлення в журналі</span></div>
+        <div class="legend-row"><span class="box" style="background:#3a4656"></span> <span data-i18n="legendNoAlert">Немає активної тривоги</span></div>
+      </div>
+
+    </section>
+
+    <aside id="panel">
+      <h1 data-i18n="panelTitle">Карта сповіщень України</h1>
+
+      <div id="connection" class="status">Підключення...</div>
+      <h2 data-i18n="latestEvents">Останні події</h2>
+      <div id="events"></div>
+    </aside>
+  </main>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/static/app.js?v=merged_parser_test_fix"></script>
+  <script src="/static/safe_event_markers.js?v=merged_parser_test_fix"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const board = document.getElementById('threatBoard');
+      const btn = document.getElementById('threatToggle');
+
+      if (!board || !btn) return;
+
+      btn.addEventListener('click', function () {
+        board.classList.toggle('collapsed');
+        btn.textContent = board.classList.contains('collapsed') ? '›' : '‹';
+      });
+    });
+  </script>
+
+
+<script>
+(function () {
+  const REGIONS = [
+    'АР Крим',
+    'Вінницька область',
+    'Волинська область',
+    'Дніпропетровська область',
+    'Донецька область',
+    'Житомирська область',
+    'Закарпатська область',
+    'Запорізька область',
+    'Івано-Франківська область',
+    'Київ',
+    'Київська область',
+    'Кіровоградська область',
+    'Луганська область',
+    'Львівська область',
+    'Миколаївська область',
+    'Одеська область',
+    'Полтавська область',
+    'Рівненська область',
+    'Сумська область',
+    'Тернопільська область',
+    'Харківська область',
+    'Херсонська область',
+    'Хмельницька область',
+    'Черкаська область',
+    'Чернівецька область',
+    'Чернігівська область',
+    'Севастополь'
+  ];
+
+  const REGION_CENTERS = {
+    'АР Крим': [45.2, 34.2],
+    'Вінницька область': [49.0, 28.7],
+    'Волинська область': [50.9, 25.3],
+    'Дніпропетровська область': [48.4, 34.8],
+    'Донецька область': [48.0, 37.8],
+    'Житомирська область': [50.5, 28.6],
+    'Закарпатська область': [48.4, 23.3],
+    'Запорізька область': [47.7, 35.2],
+    'Івано-Франківська область': [48.7, 24.6],
+    'Київ': [50.4501, 30.5234],
+    'Київська область': [50.3, 30.5],
+    'Кіровоградська область': [48.5, 32.2],
+    'Луганська область': [48.9, 39.0],
+    'Львівська область': [49.8, 24.0],
+    'Миколаївська область': [47.4, 31.9],
+    'Одеська область': [46.5, 30.7],
+    'Полтавська область': [49.5, 34.5],
+    'Рівненська область': [51.0, 26.3],
+    'Сумська область': [51.0, 34.8],
+    'Тернопільська область': [49.5, 25.6],
+    'Харківська область': [49.9, 36.3],
+    'Херсонська область': [46.7, 33.0],
+    'Хмельницька область': [49.4, 26.9],
+    'Черкаська область': [49.3, 32.0],
+    'Чернівецька область': [48.3, 25.9],
+    'Чернігівська область': [51.3, 31.3],
+    'Севастополь': [44.6167, 33.5254]
+  };
+
+  function lang() {
+    return localStorage.getItem('uaAlertMapLang') === 'en' ? 'en' : 'uk';
+  }
+
+  function text(uk, en) {
+    return lang() === 'en' ? en : uk;
+  }
+
+  function panel() {
+    return document.getElementById('floatingPanel');
+  }
+
+  function panelTitle() {
+    return document.getElementById('floatingPanelTitle');
+  }
+
+  function panelBody() {
+    return document.getElementById('floatingPanelBody');
+  }
+
+  function setActive(id) {
+    document.querySelectorAll('.nav-action').forEach(btn => btn.classList.remove('active'));
+    if (id) {
+      const btn = document.getElementById(id);
+      if (btn) btn.classList.add('active');
+    }
+  }
+
+  function openPanel(title, bodyHtml, activeId) {
+    const p = panel();
+    const titleEl = panelTitle();
+    const body = panelBody();
+
+    if (!p || !titleEl || !body) return;
+
+    titleEl.textContent = title;
+    body.innerHTML = bodyHtml;
+    p.classList.add('open');
+    p.style.display = 'block';
+    p.setAttribute('aria-hidden', 'false');
+    setActive(activeId);
+  }
+
+  function closePanel() {
+    const p = panel();
+    if (!p) return;
+    p.classList.remove('open');
+    p.style.display = 'none';
+    p.setAttribute('aria-hidden', 'true');
+    setActive(null);
+  }
+
+  function getRegionStatus(region) {
+    try {
+      if (typeof currentState !== 'undefined' && currentState && currentState[region]) {
+        return currentState[region].level || '';
+      }
+    } catch (e) {}
+    return '';
+  }
+
+  function openRegions() {
+    const list = REGIONS.slice().sort((a, b) => a.localeCompare(b, 'uk')).map(region => {
+      const status = getRegionStatus(region);
+      return `
+        <button class="region-item" type="button" data-region="${region}">
+          <span>${region}</span>
+          <span class="region-status ${status}"></span>
+        </button>
+      `;
+    }).join('');
+
+    openPanel(
+      text('Регіони України', 'Regions of Ukraine'),
+      `<div class="region-list">${list}</div>`,
+      'navRegions'
+    );
+
+    document.querySelectorAll('#floatingPanel .region-item').forEach(btn => {
+      btn.addEventListener('click', function () {
+        const region = this.getAttribute('data-region');
+        focusRegionDirect(region);
+      });
+    });
+  }
+
+  function focusRegionDirect(region) {
+    if (!region) return;
+
+    try {
+      if (typeof regionLayers !== 'undefined' && regionLayers && regionLayers[region]) {
+        map.fitBounds(regionLayers[region].getBounds(), { padding: [40, 40], maxZoom: 7 });
+        closePanel();
+        return;
+      }
+    } catch (e) {}
+
+    try {
+      if (REGION_CENTERS[region] && typeof map !== 'undefined') {
+        map.setView(REGION_CENTERS[region], 7);
+        closePanel();
+      }
+    } catch (e) {}
+  }
+
+  function openSafe() {
+    const html = `
+      <div class="safe-card">
+        <p><b>${text('Безпечний режим', 'Safe mode')}</b></p>
+        <p>${text(
+          'Карта показує тільки регіональний рівень повідомлень. Точні координати, маршрути та вектори руху не відображаються.',
+          'The map shows only regional-level messages. Exact coordinates, routes and movement vectors are not displayed.'
+        )}</p>
+        <ul class="safe-list">
+          <li>${text('Відображення тільки по областях.', 'Only regional display is used.')}</li>
+          <li>${text('Джерела в картках подій приховані.', 'Sources are hidden in event cards.')}</li>
+          <li>${text('Повітряна тривога тримається до повідомлення про відбій.', 'An air alert stays active until an all-clear message.')}</li>
+          <li>${text('Інші загрози потрапляють у журнал подій.', 'Other threats are shown in the event log.')}</li>
+        </ul>
+      </div>
+    `;
+
+    openPanel(text('Безпечний режим', 'Safe mode'), html, 'navSafe');
+  }
+
+  function focusEvents() {
+    closePanel();
+    setActive('navEvents');
+
+    const events = document.getElementById('events');
+    if (events) {
+      events.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      events.style.outline = '2px solid rgba(147,197,253,0.65)';
+      events.style.borderRadius = '10px';
+      setTimeout(() => {
+        events.style.outline = '';
+        events.style.borderRadius = '';
+        setActive(null);
+      }, 1300);
+    } else {
+      setTimeout(() => setActive(null), 700);
+    }
+  }
+
+  function bindNav() {
+    const regionsBtn = document.getElementById('navRegions');
+    const eventsBtn = document.getElementById('navEvents');
+    const safeBtn = document.getElementById('navSafe');
+    const closeBtn = document.getElementById('floatingPanelClose');
+
+    if (regionsBtn) regionsBtn.onclick = function (e) { e.preventDefault(); openRegions(); };
+    if (eventsBtn) eventsBtn.onclick = function (e) { e.preventDefault(); focusEvents(); };
+    if (safeBtn) safeBtn.onclick = function (e) { e.preventDefault(); openSafe(); };
+    if (closeBtn) closeBtn.onclick = function (e) { e.preventDefault(); closePanel(); };
+  }
+
+  document.addEventListener('DOMContentLoaded', bindNav);
+  window.addEventListener('load', bindNav);
+  setTimeout(bindNav, 500);
+  setTimeout(bindNav, 1200);
+})();
+</script>
+
+
+<script>
+(function () {
+  function forceCompassUaLabels() {
+    const compass = document.getElementById('mapCompass');
+    if (!compass) return;
+
+    const texts = compass.querySelectorAll('text.compass-letter');
+    texts.forEach(function (node) {
+      const value = node.textContent.trim();
+      if (value === 'N') node.textContent = 'Пн';
+      if (value === 'E') node.textContent = 'Сх';
+      if (value === 'S') node.textContent = 'Пд';
+      if (value === 'W') node.textContent = 'Зх';
+    });
+
+    const hint = compass.querySelector('.compass-reset-hint');
+    if (hint && hint.textContent.trim().toLowerCase() === 'reset') {
+      hint.textContent = 'центр';
+    }
+
+    compass.title = 'Північ / повернути огляд карти';
+  }
+
+  document.addEventListener('DOMContentLoaded', forceCompassUaLabels);
+  window.addEventListener('load', forceCompassUaLabels);
+  setTimeout(forceCompassUaLabels, 300);
+  setTimeout(forceCompassUaLabels, 1000);
+  setTimeout(forceCompassUaLabels, 2000);
+})();
+</script>
+
+</body>
+</html>

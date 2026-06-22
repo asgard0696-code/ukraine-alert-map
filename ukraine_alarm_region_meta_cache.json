@@ -1,0 +1,198 @@
+{
+  "15": {
+    "map_region": "Кіровоградська область",
+    "area_name": "Кіровоградська область",
+    "area_level": "oblast",
+    "parent_region": "Кіровоградська область",
+    "district": ""
+  },
+  "19": {
+    "map_region": "Полтавська область",
+    "area_name": "Полтавська область",
+    "area_level": "oblast",
+    "parent_region": "Полтавська область",
+    "district": ""
+  },
+  "9999": {
+    "map_region": "АР Крим",
+    "area_name": "Автономна Республіка Крим",
+    "area_level": "oblast",
+    "parent_region": "АР Крим",
+    "district": ""
+  },
+  "24": {
+    "map_region": "Черкаська область",
+    "area_name": "Черкаська область",
+    "area_level": "oblast",
+    "parent_region": "Черкаська область",
+    "district": ""
+  },
+  "31": {
+    "map_region": "Київ",
+    "area_name": "м. Київ",
+    "area_level": "oblast",
+    "parent_region": "Київ",
+    "district": ""
+  },
+  "28": {
+    "map_region": "Донецька область",
+    "area_name": "Донецька область",
+    "area_level": "oblast",
+    "parent_region": "Донецька область",
+    "district": ""
+  },
+  "11": {
+    "map_region": "Закарпатська область",
+    "area_name": "Закарпатська область",
+    "area_level": "oblast",
+    "parent_region": "Закарпатська область",
+    "district": ""
+  },
+  "17": {
+    "map_region": "Миколаївська область",
+    "area_name": "Миколаївська область",
+    "area_level": "oblast",
+    "parent_region": "Миколаївська область",
+    "district": ""
+  },
+  "1293": {
+    "map_region": "Харківська область",
+    "area_name": "м. Харків та Харківська територіальна громада",
+    "area_level": "hromada",
+    "parent_region": "Харківська область",
+    "district": ""
+  },
+  "20": {
+    "map_region": "Сумська область",
+    "area_name": "Сумська область",
+    "area_level": "oblast",
+    "parent_region": "Сумська область",
+    "district": ""
+  },
+  "8": {
+    "map_region": "Волинська область",
+    "area_name": "Волинська область",
+    "area_level": "oblast",
+    "parent_region": "Волинська область",
+    "district": ""
+  },
+  "23": {
+    "map_region": "Херсонська область",
+    "area_name": "Херсонська область",
+    "area_level": "oblast",
+    "parent_region": "Херсонська область",
+    "district": ""
+  },
+  "18": {
+    "map_region": "Одеська область",
+    "area_name": "Одеська область",
+    "area_level": "oblast",
+    "parent_region": "Одеська область",
+    "district": ""
+  },
+  "13": {
+    "map_region": "Івано-Франківська область",
+    "area_name": "Івано-Франківська область",
+    "area_level": "oblast",
+    "parent_region": "Івано-Франківська область",
+    "district": ""
+  },
+  "3": {
+    "map_region": "Хмельницька область",
+    "area_name": "Хмельницька область",
+    "area_level": "oblast",
+    "parent_region": "Хмельницька область",
+    "district": ""
+  },
+  "4": {
+    "map_region": "Вінницька область",
+    "area_name": "Вінницька область",
+    "area_level": "oblast",
+    "parent_region": "Вінницька область",
+    "district": ""
+  },
+  "25": {
+    "map_region": "Чернігівська область",
+    "area_name": "Чернігівська область",
+    "area_level": "oblast",
+    "parent_region": "Чернігівська область",
+    "district": ""
+  },
+  "14": {
+    "map_region": "Київська область",
+    "area_name": "Київська область",
+    "area_level": "oblast",
+    "parent_region": "Київська область",
+    "district": ""
+  },
+  "5": {
+    "map_region": "Рівненська область",
+    "area_name": "Рівненська область",
+    "area_level": "oblast",
+    "parent_region": "Рівненська область",
+    "district": ""
+  },
+  "26": {
+    "map_region": "Чернівецька область",
+    "area_name": "Чернівецька область",
+    "area_level": "oblast",
+    "parent_region": "Чернівецька область",
+    "district": ""
+  },
+  "21": {
+    "map_region": "Тернопільська область",
+    "area_name": "Тернопільська область",
+    "area_level": "oblast",
+    "parent_region": "Тернопільська область",
+    "district": ""
+  },
+  "16": {
+    "map_region": "Луганська область",
+    "area_name": "Луганська область",
+    "area_level": "oblast",
+    "parent_region": "Луганська область",
+    "district": ""
+  },
+  "27": {
+    "map_region": "Львівська область",
+    "area_name": "Львівська область",
+    "area_level": "oblast",
+    "parent_region": "Львівська область",
+    "district": ""
+  },
+  "9": {
+    "map_region": "Дніпропетровська область",
+    "area_name": "Дніпропетровська область",
+    "area_level": "oblast",
+    "parent_region": "Дніпропетровська область",
+    "district": ""
+  },
+  "10": {
+    "map_region": "Житомирська область",
+    "area_name": "Житомирська область",
+    "area_level": "oblast",
+    "parent_region": "Житомирська область",
+    "district": ""
+  },
+  "22": {
+    "map_region": "Харківська область",
+    "area_name": "Харківська область",
+    "area_level": "oblast",
+    "parent_region": "Харківська область",
+    "district": ""
+  },
+  "12": {
+    "map_region": "Запорізька область",
+    "area_name": "Запорізька область",
+    "area_level": "oblast",
+    "parent_region": "Запорізька область",
+    "district": ""
+  },
+  "564": {
+    "map_region": "Запорізька область",
+    "area_name": "м. Запоріжжя та Запорізька територіальна громада",
+    "area_level": "hromada",
+    "parent_region": "Запорізька область",
+    "district": ""
+  }
+}

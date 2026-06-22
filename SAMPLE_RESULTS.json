@@ -1,0 +1,243 @@
+{
+  "\"Кинджал\" на Чернігівщині в напрямку Київщини!": [
+    {
+      "timestamp": "2026-06-21T21:43:44.367159+00:00",
+      "source": "check",
+      "username": null,
+      "link": null,
+      "regions": [
+        "Київська область",
+        "Чернігівська область"
+      ],
+      "locations": [],
+      "direction": {
+        "from_region": "Чернігівська область",
+        "to_region": "Київська область",
+        "label": "Чернігівська область → Київська область",
+        "explicit_target": true,
+        "from_location": {
+          "name": "Чернігівська область",
+          "region": "Чернігівська область",
+          "lat": 51.4982,
+          "lon": 31.2893
+        },
+        "to_location": {
+          "name": "Київська область",
+          "region": "Київська область",
+          "lat": 50.0529,
+          "lon": 30.7667
+        },
+        "direction_update": true,
+        "missile_direction_update": true,
+        "count": 1,
+        "track_family": "kinzhal",
+        "segment_distance_km": 164.9,
+        "eta_source": "Чернігівська область",
+        "nearest_mig31_launch_boundary": {
+          "name": "Липецький пусковий район",
+          "region": "Липецька область, РФ",
+          "lat": 52.55,
+          "lon": 39.55
+        },
+        "eta_from_mig31_launch_boundary_minutes": 17,
+        "eta_minutes": 4,
+        "eta_label": "4 хв",
+        "duration_ms": 240000,
+        "speed_kmh": 2400.0,
+        "distance_km": 164.9,
+        "missile_eta": true
+      },
+      "category": "Балістика",
+      "keywords": [
+        "кинджал"
+      ],
+      "level": "danger",
+      "action": "event_only",
+      "state_kind": "event",
+      "text": "\"Кинджал\" на Чернігівщині в напрямку Київщини!"
+    }
+  ],
+  "Ракета пройшла через Київщину у напрямку Житомира.": [
+    {
+      "timestamp": "2026-06-21T21:43:45.018327+00:00",
+      "source": "check",
+      "username": null,
+      "link": null,
+      "regions": [
+        "Житомирська область",
+        "Київська область"
+      ],
+      "locations": [
+        {
+          "name": "Житомир",
+          "region": "Житомирська область",
+          "lat": 50.2547,
+          "lon": 28.6587,
+          "alias": "житомира",
+          "kind": "location"
+        }
+      ],
+      "direction": {
+        "from_region": "Київська область",
+        "to_region": "Житомирська область",
+        "to_location": {
+          "name": "Житомир",
+          "region": "Житомирська область",
+          "lat": 50.2547,
+          "lon": 28.6587
+        },
+        "label": "Київська область → Житомир",
+        "explicit_target": true,
+        "from_location": {
+          "name": "Київська область",
+          "region": "Київська область",
+          "lat": 50.0529,
+          "lon": 30.7667
+        },
+        "direction_update": true,
+        "missile_direction_update": true,
+        "count": 1,
+        "track_family": "missile",
+        "segment_distance_km": 151.8,
+        "eta_source": "Київська область",
+        "nearest_mig31_launch_boundary": {
+          "name": "Липецький пусковий район",
+          "region": "Липецька область, РФ",
+          "lat": 52.55,
+          "lon": 39.55
+        },
+        "eta_from_mig31_launch_boundary_minutes": 30,
+        "eta_minutes": 6,
+        "eta_label": "6 хв",
+        "duration_ms": 360000,
+        "speed_kmh": 1600.0,
+        "distance_km": 151.8,
+        "missile_eta": true
+      },
+      "category": "Невизначені / швидкісні цілі",
+      "keywords": [
+        "швидкісна/невизначена ціль"
+      ],
+      "level": "danger",
+      "action": "event_only",
+      "state_kind": "event",
+      "text": "Ракета пройшла через Київщину у напрямку Житомира."
+    }
+  ],
+  "🚀Ракета продовжує рух в напрямку Хмельниччини (Старокостянтинів)": [
+    {
+      "timestamp": "2026-06-21T21:43:45.646991+00:00",
+      "source": "check",
+      "username": null,
+      "link": null,
+      "regions": [
+        "Хмельницька область"
+      ],
+      "locations": [
+        {
+          "name": "Старокостянтинів",
+          "region": "Хмельницька область",
+          "lat": 49.7556,
+          "lon": 27.2034,
+          "alias": "старокостянтинів",
+          "kind": "location"
+        }
+      ],
+      "direction": {
+        "to_region": "Хмельницька область",
+        "to_location": {
+          "name": "Старокостянтинів",
+          "region": "Хмельницька область",
+          "lat": 49.7556,
+          "lon": 27.2034
+        },
+        "label": "курс на Старокостянтинів",
+        "explicit_target": true,
+        "followup": true,
+        "direction_update": true,
+        "missile_direction_update": true,
+        "count": 1,
+        "track_family": "missile",
+        "eta_source": "Липецький пусковий район",
+        "nearest_mig31_launch_boundary": {
+          "name": "Липецький пусковий район",
+          "region": "Липецька область, РФ",
+          "lat": 52.55,
+          "lon": 39.55
+        },
+        "eta_from_mig31_launch_boundary_minutes": 34,
+        "eta_minutes": 34,
+        "eta_label": "34 хв",
+        "duration_ms": 2040000,
+        "speed_kmh": 1600.0,
+        "distance_km": 914.1,
+        "missile_eta": true
+      },
+      "category": "Невизначені / швидкісні цілі",
+      "keywords": [
+        "швидкісна/невизначена ціль"
+      ],
+      "level": "danger",
+      "action": "event_only",
+      "state_kind": "event",
+      "text": "🚀Ракета продовжує рух в напрямку Хмельниччини (Старокостянтинів)"
+    }
+  ],
+  "🚀Швидкісна ціль на Чернігівщину з Сумщини (Мена)": [
+    {
+      "timestamp": "2026-06-21T21:43:46.051097+00:00",
+      "source": "check",
+      "username": null,
+      "link": null,
+      "regions": [
+        "Сумська область",
+        "Чернігівська область"
+      ],
+      "locations": [],
+      "direction": {
+        "from_region": "Сумська область",
+        "to_region": "Чернігівська область",
+        "label": "Сумська область → Чернігівська область",
+        "from_location": {
+          "name": "Сумська область",
+          "region": "Сумська область",
+          "lat": 50.9077,
+          "lon": 34.7981
+        },
+        "to_location": {
+          "name": "Чернігівська область",
+          "region": "Чернігівська область",
+          "lat": 51.4982,
+          "lon": 31.2893
+        },
+        "direction_update": true,
+        "missile_direction_update": true,
+        "count": 1,
+        "track_family": "fast_target",
+        "segment_distance_km": 253.1,
+        "eta_source": "Сумська область",
+        "nearest_mig31_launch_boundary": {
+          "name": "Липецький пусковий район",
+          "region": "Липецька область, РФ",
+          "lat": 52.55,
+          "lon": 39.55
+        },
+        "eta_from_mig31_launch_boundary_minutes": 22,
+        "eta_minutes": 9,
+        "eta_label": "9 хв",
+        "duration_ms": 540000,
+        "speed_kmh": 1600.0,
+        "distance_km": 253.1,
+        "missile_eta": true
+      },
+      "category": "Невизначені / швидкісні цілі",
+      "keywords": [
+        "швидкісна/невизначена ціль"
+      ],
+      "level": "danger",
+      "action": "event_only",
+      "state_kind": "event",
+      "text": "🚀Швидкісна ціль на Чернігівщину з Сумщини (Мена)"
+    }
+  ]
+}
